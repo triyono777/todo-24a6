@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use app\Models\Todo;
+use App\Models\Todo;
 
 class TodoController extends Controller
 {
