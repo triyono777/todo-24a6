@@ -13,9 +13,6 @@ class Todo extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function todos()
-    {
-        return $this->hasMany(Todo::class);
-    }
+
 }
 
