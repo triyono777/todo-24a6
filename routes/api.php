@@ -2,10 +2,12 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\TodoController;
 use App\Models\User;
+use Illuminate\Support\Facades\Route;
+
 
 // Public
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('register', [AuthController::class, 'register']);
+Route::post('login', [AuthController::class, 'login']);
 
 // Protected: semua user harus login
 Route::middleware('auth:sanctum')->group(function () {
@@ -32,4 +34,11 @@ Route::middleware('auth:sanctum')->group(function () {
         });
 
     });
+});
+
+Route::post('/debug-path', function () {
+    return response()->json([
+        'path' => request()->path(),
+        'full_url' => request()->fullUrl(),
+    ]);
 });
