@@ -18,6 +18,23 @@ Route::middleware('auth:sanctum')->group(function () {
     // logout
     Route::post('/logout', [AuthController::class, 'logout']);
 
+    // download attachment todo
+    Route::get('/todos/{todo}/attachment', function (\App\Models\Todo $todo) {
+        $user = request()->user();
+
+        // cek hak akses (admin atau pemilik)
+        if ($user->role !== 'admin' && $todo->user_id !== $user->id) {
+            abort(403, 'Forbidden');
+        }
+
+        if (!$todo->attachment_path || !Storage::disk('public')->exists($todo->attachment_path)) {
+            abort(404, 'Attachment not found');
+        }
+
+        $fullPath = Storage::disk('public')->path($todo->attachment_path);
+        return response()->download($fullPath);
+    });
+
     // ------------------
     // ADMIN ONLY ROUTES
     // ------------------
